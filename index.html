@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModaStyle | Loja de Roupa Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #e91e63;
+            --secondary-color: #9c27b0;
+            --accent-color: #ff4081;
+            --light-color: #fce4ec;
+            --dark-color: #880e4f;
+            --gray-color: #757575;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--light-color);
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--light-color);
+            left: 0;
+            bottom: 0;
+            transition: var(--transition);
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            position: relative;
+            margin-left: 1.5rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--dark-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(233, 30, 99, 0.9), rgba(156, 39, 176, 0.9)), url('https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary-color);
+            padding: 0.9rem 2.2rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--light-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary {
+            background-color: var(--dark-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #6a0b3d;
+        }
+
+        /* Seções */
+        section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Carrossel de Produtos */
+        .carousel-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .carousel-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .carousel-btn.prev {
+            left: 15px;
+        }
+
+        .carousel-btn.next {
+            right: 15px;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .indicator.active {
+            background-color: var(--primary-color);
+        }
+
+        /* Listagem de Produtos */
+        .products-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.8rem;
+            background-color: white;
+            border: 2px solid var(--light-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-img {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .product-category {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .product-price.old-price {
+            color: var(--gray-color);
+            text-decoration: line-through;
+            font-size: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-feature {
+            background-color: var(--light-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--dark-color);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .product-actions .btn {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Formulário de Encomenda */
+        .order-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+
+        .form-group {
+            flex: 1 0 300px;
+            padding: 0 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Captcha para Encomenda */
+        .captcha-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .captcha-modal.active {
+            display: flex;
+        }
+
+        .captcha-content {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .captcha-title {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .captcha-code {
+            font-family: 'Courier New', monospace;
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 8px;
+            color: var(--dark-color);
+            margin: 1.5rem 0;
+            user-select: none;
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+        }
+
+        .captcha-input-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .captcha-input-container input {
+            flex: 1;
+        }
+
+        /* Carrinho de Compras */
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-modal.active {
+            display: flex;
+        }
+
+        .cart-content {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .cart-title {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-right: 1rem;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background-color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--gray-color);
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--light-color);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray-color);
+        }
+
+        /* Quiz de Satisfação */
+        .quiz-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .quiz-progress:before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+
+        .quiz-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .quiz-step.active .step-number {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .quiz-step.completed .step-number {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .quiz-question {
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .quiz-question.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-title {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+
+        .rating-options {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .rating-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            border: 2px solid transparent;
+            min-width: 100px;
+        }
+
+        .rating-option:hover {
+            background-color: #f8f9fa;
+        }
+
+        .rating-option.selected {
+            border-color: var(--primary-color);
+            background-color: var(--light-color);
+        }
+
+        .rating-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating-text {
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-option {
+            padding: 1.2rem;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background-color: #e9ecef;
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary-color);
+            background-color: var(--light-color);
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+
+        .quiz-result.active {
+            display: block;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .result-message {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--dark-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column {
+            flex: 1 0 250px;
+            margin-bottom: 1.5rem;
+            padding: 0 15px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            nav.active ul {
+                display: flex;
+            }
+
+            nav li {
+                margin: 0;
+                text-align: center;
+            }
+
+            nav a {
+                display: block;
+                padding: 0.8rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .carousel-item {
+                height: 300px;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .rating-options {
+                flex-wrap: wrap;
+            }
+
+            .form-group {
+                flex: 1 0 100%;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-tshirt"></i>
+                ModaStyle
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#products">Produtos</a></li>
+                    <li><a href="#order">Encomendar</a></li>
+                    <li><a href="#quiz">Quiz</a></li>
+                    <li class="cart-icon" id="cartIcon">
+                        <a href="#"><i class="fas fa-shopping-cart"></i></a>
+                        <div class="cart-count">0</div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Moda que Inspira</h1>
+            <p>Descubra as últimas tendências de moda com qualidade premium e preços acessíveis. Entrega rápida em toda Portugal.</p>
+            <a href="#products" class="btn">Ver Coleção</a>
+        </div>
+    </section>
+
+    <!-- Carrossel de Produtos -->
+    <section id="carousel-section">
+        <div class="container">
+            <h2 class="section-title">Destaques da Temporada</h2>
+            <div class="carousel-section">
+                <div class="carousel-container">
+                    <div class="carousel" id="imageCarousel">
+                        <!-- As imagens serão inseridas via JavaScript -->
+                    </div>
+                    <button class="carousel-btn prev" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="carousel-indicators" id="carouselIndicators">
+                    <!-- Os indicadores serão inseridos via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Listagem de Produtos -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Nossa Coleção</h2>
+            <div class="products-filter" id="productsFilter">
+                <!-- Os botões de filtro serão inseridos via JavaScript -->
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Os produtos serão inseridos via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário de Encomenda -->
+    <section id="order">
+        <div class="container">
+            <h2 class="section-title">Faça a Sua Encomenda</h2>
+            <div class="order-container">
+                <form id="orderForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Nome Completo *</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email">E-mail *</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Telefone *</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="address">Morada *</label>
+                            <input type="text" id="address" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="city">Cidade *</label>
+                            <input type="text" id="city" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="postalCode">Código Postal *</label>
+                            <input type="text" id="postalCode" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="notes">Notas da Encomenda</label>
+                        <textarea id="notes" class="form-control" placeholder="Tamanhos preferidos, cores alternativas, instruções especiais..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-shopping-bag"></i> Finalizar Encomenda
+                    </button>
+                    
+                    <div id="orderMessage" style="margin-top: 1.5rem; text-align: center;"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal CAPTCHA para Encomenda -->
+    <div class="captcha-modal" id="captchaModal">
+        <div class="captcha-content">
+            <h3 class="captcha-title">Verificação de Segurança</h3>
+            <p>Para completar a encomenda, confirme que não é um robô:</p>
+            
+            <div class="captcha-code" id="captchaCode"></div>
+            
+            <div class="captcha-input-container">
+                <input type="text" id="captchaInput" class="form-control" placeholder="Digite o código acima" required>
+                <button type="button" class="btn btn-primary" id="verifyCaptcha">
+                    <i class="fas fa-check"></i> Verificar
+                </button>
+            </div>
+            
+            <button type="button" class="btn" id="refreshCaptcha" style="margin-top: 1rem;">
+                <i class="fas fa-redo"></i> Novo Código
+            </button>
+            
+            <div id="captchaMessage" style="margin-top: 1rem;"></div>
+        </div>
+    </div>
+
+    <!-- Modal Carrinho de Compras -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <h3 class="cart-title">🛒 Seu Carrinho de Compras</h3>
+            <div class="cart-items" id="cartItems">
+                <!-- Itens do carrinho serão inseridos via JavaScript -->
+            </div>
+            <div class="cart-total" id="cartTotal">
+                Total: €0.00
+            </div>
+            <div class="cart-navigation">
+                <button class="btn" id="continueShopping">
+                    <i class="fas fa-arrow-left"></i> Continuar a Comprar
+                </button>
+                <button class="btn btn-primary" id="checkoutBtn">
+                    <i class="fas fa-check"></i> Finalizar Compra
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz de Satisfação -->
+    <section id="quiz">
+        <div class="container">
+            <h2 class="section-title">Questionário de Satisfação</h2>
+            <div class="quiz-container">
+                <div class="quiz-progress" id="quizProgress">
+                    <div class="quiz-step active" id="step1">
+                        <div class="step-number">1</div>
+                        <div>Experiência</div>
+                    </div>
+                    <div class="quiz-step" id="step2">
+                        <div class="step-number">2</div>
+                        <div>Qualidade</div>
+                    </div>
+                    <div class="quiz-step" id="step3">
+                        <div class="step-number">3</div>
+                        <div>Serviço</div>
+                    </div>
+                    <div class="quiz-step" id="step4">
+                        <div class="step-number">4</div>
+                        <div>Recomendação</div>
+                    </div>
+                    <div class="quiz-step" id="step5">
+                        <div class="step-number">5</div>
+                        <div>Resultado</div>
+                    </div>
+                </div>
+
+                <!-- Pergunta 1 -->
+                <div class="quiz-question active" id="question1">
+                    <h3 class="question-title">Como avalia a sua experiência geral de compra na ModaStyle?</h3>
+                    <div class="rating-options">
+                        <div class="rating-option" data-value="1">
+                            <div class="rating-emoji">😞</div>
+                            <div class="rating-text">Insatisfeito</div>
+                        </div>
+                        <div class="rating-option" data-value="2">
+                            <div class="rating-emoji">😐</div>
+                            <div class="rating-text">Regular</div>
+                        </div>
+                        <div class="rating-option" data-value="3">
+                            <div class="rating-emoji">🙂</div>
+                            <div class="rating-text">Satisfeito</div>
+                        </div>
+                        <div class="rating-option" data-value="4">
+                            <div class="rating-emoji">😊</div>
+                            <div class="rating-text">Muito Satisfeito</div>
+                        </div>
+                        <div class="rating-option" data-value="5">
+                            <div class="rating-emoji">😍</div>
+                            <div class="rating-text">Excelente</div>
+                        </div>
+                    </div>
+                    <div class="quiz-navigation">
+                        <div></div>
+                        <button class="btn" id="nextQuestion1">Próxima</button>
+                    </div>
+                </div>
+
+                <!-- Pergunta 2 -->
+                <div class="quiz-question" id="question2">
+                    <h3 class="question-title">Como avalia a qualidade dos produtos recebidos?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="excelente">
+                            Excelente - Acima das expectativas
+                        </div>
+                        <div class="quiz-option" data-value="bom">
+                            Bom - Dentro das expectativas
+                        </div>
+                        <div class="quiz-option" data-value="regular">
+                            Regular - Poderia ser melhor
+                        </div>
+                        <div class="quiz-option" data-value="ruim">
+                            Ruim - Abaixo das expectativas
+                        </div>
+                    </div>
+                    <div class="quiz-navigation">
+                        <button class="btn" id="prevQuestion2">Anterior</button>
+                        <button class="btn" id="nextQuestion2">Próxima</button>
+                    </div>
+                </div>
+
+                <!-- Pergunta 3 -->
+                <div class="quiz-question" id="question3">
+                    <h3 class="question-title">Como avalia o serviço de entrega?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="rapida">
+                            Muito rápido
+                        </div>
+                        <div class="quiz-option" data-value="normal">
+                            Dentro do prazo
+                        </div>
+                        <div class="quiz-option" data-value="lenta">
+                            Um pouco lento
+                        </div>
+                        <div class="quiz-option" data-value="muito_lenta">
+                            Muito lento
+                        </div>
+                    </div>
+                    <div class="quiz-navigation">
+                        <button class="btn" id="prevQuestion3">Anterior</button>
+                        <button class="btn" id="nextQuestion3">Próxima</button>
+                    </div>
+                </div>
+
+                <!-- Pergunta 4 -->
+                <div class="quiz-question" id="question4">
+                    <h3 class="question-title">Recomendaria a ModaStyle a amigos ou familiares?</h3>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-value="sim">
+                            Sim, definitivamente
+                        </div>
+                        <div class="quiz-option" data-value="provavelmente">
+                            Provavelmente
+                        </div>
+                        <div class="quiz-option" data-value="talvez">
+                            Talvez
+                        </div>
+                        <div class="quiz-option" data-value="nao">
+                            Não
+                        </div>
+                    </div>
+                    <div class="quiz-navigation">
+                        <button class="btn" id="prevQuestion4">Anterior</button>
+                        <button class="btn" id="submitQuiz">Submeter</button>
+                    </div>
+                </div>
+
+                <!-- Resultado -->
+                <div class="quiz-result" id="quizResult">
+                    <div class="result-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Obrigado pelo Seu Feedback!</h3>
+                    <div class="result-message" id="resultMessage">
+                        Agradecemos a sua participação. O seu feedback é valioso para melhorarmos continuamente.
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <h4>Resumo das Suas Respostas:</h4>
+                        <div id="answersSummary" style="text-align: left; margin-top: 1rem; padding: 1rem; background-color: #f8f9fa; border-radius: var(--border-radius);">
+                            <!-- O resumo será preenchido via JavaScript -->
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="closeQuiz">
+                        <i class="fas fa-check"></i> Concluir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ModaStyle</h3>
+                    <p>A sua loja de moda online com as últimas tendências e qualidade garantida.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Informações</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#" style="color: white; text-decoration: none;">Sobre Nós</a></li>
+                        <li><a href="#" style="color: white; text-decoration: none;">Política de Privacidade</a></li>
+                        <li><a href="#" style="color: white; text-decoration: none;">Termos e Condições</a></li>
+                        <li><a href="#" style="color: white; text-decoration: none;">Trocas e Devoluções</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contactos</h3>
+                    <ul style="list-style: none;">
+                        <li><i class="fas fa-map-marker-alt"></i> Rua da Moda, 123, Lisboa</li>
+                        <li><i class="fas fa-phone"></i> +351 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> info@modastyle.pt</li>
+                        <li><i class="fas fa-clock"></i> Seg-Sex: 9h-18h</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>Trabalho Final de Módulo &copy; 2023 - ModaStyle. Todos os direitos reservados.</p>
+                <p>Desenvolvido para fins educacionais.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados dos produtos de roupa
+        const products = [
+            {
+                id: 1,
+                nome: "Vestido Floral Midi",
+                categoria: "vestidos",
+                descricao: "Vestido floral em tecido leve com corte midi, perfeito para o verão.",
+                preco: 49.99,
+                precoOriginal: 69.99,
+                imagem: "https://cdn.shopify.com/s/files/1/0271/9629/3180/files/vestidomidi_1_2536f319-2c21-4b7a-9257-f9f6298fc8b7.png?v=1729619123",
+                tamanhos: ["XS", "S", "M", "L", "XL"],
+                cores: ["Floral", "Branco", "Azul"],
+                disponivel: true,
+                novidade: true
+            },
+            {
+                id: 2,
+                nome: "Camiseta Básica Algodão",
+                categoria: "camisetas",
+                descricao: "Camiseta 100% algodão, corte clássico, disponível em várias cores.",
+                preco: 19.99,
+                precoOriginal: 24.99,
+                imagem: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                tamanhos: ["S", "M", "L", "XL"],
+                cores: ["Branco", "Preto", "Cinza", "Azul Marinho"],
+                disponivel: true,
+                novidade: false
+            },
+            {
+                id: 3,
+                nome: "Calças Jeans Skinny",
+                categoria: "calças",
+                descricao: "Calças jeans skinny com elastano para maior conforto e ajuste perfeito.",
+                preco: 59.99,
+                precoOriginal: 79.99,
+                imagem: "https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                tamanhos: ["28", "30", "32", "34", "36"],
+                cores: ["Azul Claro", "Azul Escuro", "Preto"],
+                disponivel: true,
+                novidade: true
+            },
+            {
+                id: 4,
+                nome: "Casaco de Inverno",
+                categoria: "casacos",
+                descricao: "Casaco quente para inverno com capuz e bolsos, impermeável.",
+                preco: 89.99,
+                precoOriginal: 119.99,
+                imagem: "https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                tamanhos: ["S", "M", "L", "XL"],
+                cores: ["Preto", "Cinza", "Verde Militar"],
+                disponivel: true,
+                novidade: false
+            },
+            {
+                id: 5,
+                nome: "Sapatilhas Brancas",
+                categoria: "calçado",
+                descricao: "Sapatilhas brancas em couro sintético, palmilha acolchoada.",
+                preco: 39.99,
+                precoOriginal: 49.99,
+                imagem: "https://photos6.spartoo.pt/photos/218/21839061/21839061_1200_A.jpg",
+                tamanhos: ["36", "37", "38", "39", "40", "41", "42"],
+                cores: ["Branco", "Preto"],
+                disponivel: true,
+                novidade: true
+            },
+            {
+                id: 6,
+                nome: "Saia Plissada Midi",
+                categoria: "saias",
+                descricao: "Saia plissada em tecido fluido, comprimento midi, elástica na cintura.",
+                preco: 34.99,
+                precoOriginal: 44.99,
+                imagem: "https://lojamurau.vtexassets.com/arquivos/ids/186282/Saia-Preta-M4118044-1.jpg?v=638206969970930000",
+                tamanhos: ["XS", "S", "M", "L"],
+                cores: ["Preto", "Bordô", "Verde Escuro"],
+                disponivel: true,
+                novidade: true
+            },
+            {
+                id: 7,
+                nome: "Blazer Elegante",
+                categoria: "casacos",
+                descricao: "Blazer em tecido de qualidade com corte moderno, ideal para escritório.",
+                preco: 69.99,
+                precoOriginal: 89.99,
+                imagem: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                tamanhos: ["S", "M", "L"],
+                cores: ["Preto", "Cinza Escuro", "Azul Marinho"],
+                disponivel: true,
+                novidade: false
+            },
+            {
+                id: 8,
+                nome: "Conjunto de Verão",
+                categoria: "conjuntos",
+                descricao: "Conjunto de top e saia em tecido leve, perfeito para dias quentes.",
+                preco: 54.99,
+                precoOriginal: 69.99,
+                imagem: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                tamanhos: ["XS", "S", "M"],
+                cores: ["Branco", "Rosa", "Azul Claro"],
+                disponivel: true,
+                novidade: true
+            }
+        ];
+
+        // Imagens para o carrossel
+        const carouselImages = [
+            "https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1558769132-cb1cb458edb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+        ];
+
+        // Estado da aplicação
+        let state = {
+            cart: [],
+            captchaVerified: false,
+            captchaCode: "",
+            quizAnswers: {},
+            currentOrder: null
+        };
+
+        // Inicialização quando a página carrega
+        document.addEventListener('DOMContentLoaded', function() {
+            // Menu móvel
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mainNav.classList.toggle('active');
+            });
+            
+            // Fechar menu ao clicar em um link
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNav.classList.remove('active');
+                });
+            });
+            
+            // Inicializar carrossel
+            initCarousel();
+            
+            // Inicializar listagem de produtos
+            initProducts();
+            
+            // Inicializar carrinho
+            initCart();
+            
+            // Inicializar formulário
+            initForm();
+            
+            // Inicializar CAPTCHA
+            initCaptcha();
+            
+            // Inicializar quiz
+            initQuiz();
+        });
+
+        // Função para inicializar o carrossel
+        function initCarousel() {
+            const carousel = document.getElementById('imageCarousel');
+            const indicators = document.getElementById('carouselIndicators');
+            
+            // Adicionar imagens ao carrossel
+            carouselImages.forEach((image, index) => {
+                // Criar item do carrossel
+                const carouselItem = document.createElement('div');
+                carouselItem.className = 'carousel-item';
+                carouselItem.style.backgroundImage = `url('${image}')`;
+                carouselItem.setAttribute('data-index', index);
+                carousel.appendChild(carouselItem);
+                
+                // Criar indicador
+                const indicator = document.createElement('div');
+                indicator.className = 'indicator';
+                if (index === 0) indicator.classList.add('active');
+                indicator.setAttribute('data-index', index);
+                indicator.addEventListener('click', function() {
+                    goToSlide(parseInt(this.getAttribute('data-index')));
+                });
+                indicators.appendChild(indicator);
+            });
+            
+            // Controladores do carrossel
+            let currentSlide = 0;
+            const totalSlides = carouselImages.length;
+            
+            // Função para ir para um slide específico
+            function goToSlide(slideIndex) {
+                currentSlide = slideIndex;
+                carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Atualizar indicadores
+                document.querySelectorAll('.indicator').forEach((indicator, index) => {
+                    if (index === currentSlide) {
+                        indicator.classList.add('active');
+                    } else {
+                        indicator.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Botões anterior e próximo
+            document.getElementById('prevBtn').addEventListener('click', function() {
+                currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+                goToSlide(currentSlide);
+            });
+            
+            document.getElementById('nextBtn').addEventListener('click', function() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                goToSlide(currentSlide);
+            });
+            
+            // Auto-play do carrossel
+            let carouselInterval = setInterval(function() {
+                currentSlide = (currentSlide + 1) % totalSlides;
+                goToSlide(currentSlide);
+            }, 5000);
+            
+            // Pausar auto-play ao interagir
+            carousel.addEventListener('mouseenter', function() {
+                clearInterval(carouselInterval);
+            });
+            
+            carousel.addEventListener('mouseleave', function() {
+                carouselInterval = setInterval(function() {
+                    currentSlide = (currentSlide + 1) % totalSlides;
+                    goToSlide(currentSlide);
+                }, 5000);
+            });
+        }
+
+        // Função para inicializar a listagem de produtos
+        function initProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            const productsFilter = document.getElementById('productsFilter');
+            
+            // Categorias únicas de produtos para filtros
+            const categorias = ['todos', ...new Set(products.map(product => product.categoria))];
+            
+            // Criar botões de filtro
+            categorias.forEach(categoria => {
+                const filterBtn = document.createElement('button');
+                filterBtn.className = 'filter-btn';
+                if (categoria === 'todos') filterBtn.classList.add('active');
+                filterBtn.textContent = categoria === 'todos' ? 'Todos' : 
+                    categoria === 'vestidos' ? 'Vestidos' : 
+                    categoria === 'camisetas' ? 'Camisetas' : 
+                    categoria === 'calças' ? 'Calças' : 
+                    categoria === 'casacos' ? 'Casacos' : 
+                    categoria === 'calçado' ? 'Calçado' : 
+                    categoria === 'saias' ? 'Saias' : 
+                    categoria === 'conjuntos' ? 'Conjuntos' : categoria;
+                filterBtn.setAttribute('data-categoria', categoria);
+                filterBtn.addEventListener('click', function() {
+                    // Atualizar botão ativo
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Filtrar produtos
+                    const categoriaSelecionada = this.getAttribute('data-categoria');
+                    displayProducts(categoriaSelecionada);
+                });
+                productsFilter.appendChild(filterBtn);
+            });
+            
+            // Função para exibir produtos
+            function displayProducts(categoria = 'todos') {
+                productsGrid.innerHTML = '';
+                
+                const produtosFiltrados = categoria === 'todos' ? products : products.filter(product => product.categoria === categoria);
+                
+                produtosFiltrados.forEach(product => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card';
+                    
+                    productCard.innerHTML = `
+                        ${product.novidade ? '<div class="product-badge">Novidade</div>' : ''}
+                        ${product.precoOriginal > product.preco ? '<div class="product-badge" style="left: auto; right: 15px; background-color: var(--secondary-color);">Promoção</div>' : ''}
+                        
+                        <img src="${product.imagem}" alt="${product.nome}" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-title">${product.nome}</h3>
+                            <div class="product-category">${getCategoryName(product.categoria)}</div>
+                            <div>
+                                ${product.precoOriginal > product.preco ? 
+                                    `<span class="product-price old-price">€${product.precoOriginal.toFixed(2)}</span>` : ''}
+                                <span class="product-price">€${product.preco.toFixed(2)}</span>
+                            </div>
+                            <div class="product-features">
+                                <span class="product-feature">
+                                    <i class="fas fa-palette"></i> ${product.cores.length} cores
+                                </span>
+                                <span class="product-feature">
+                                    <i class="fas fa-ruler"></i> ${product.tamanhos.length} tamanhos
+                                </span>
+                            </div>
+                            <p style="color: var(--gray-color); font-size: 0.9rem; margin-bottom: 1.5rem;">${product.descricao}</p>
+                            <div class="product-actions">
+                                <button class="btn" onclick="showProductDetails(${product.id})">
+                                    <i class="fas fa-info-circle"></i> Detalhes
+                                </button>
+                                <button class="btn btn-primary" onclick="addToCart(${product.id})">
+                                    <i class="fas fa-cart-plus"></i> Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    productsGrid.appendChild(productCard);
+                });
+            }
+            
+            // Função auxiliar para nome da categoria
+            function getCategoryName(categoria) {
+                const categorias = {
+                    'vestidos': 'Vestidos',
+                    'camisetas': 'Camisetas',
+                    'calças': 'Calças',
+                    'casacos': 'Casacos',
+                    'calçado': 'Calçado',
+                    'saias': 'Saias',
+                    'conjuntos': 'Conjuntos'
+                };
+                return categorias[categoria] || categoria;
+            }
+            
+            // Exibir todos os produtos inicialmente
+            displayProducts();
+        }
+
+        // Mostrar detalhes do produto
+        function showProductDetails(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                let detalhes = `
+                    👕 ${product.nome}
+                    📋 Categoria: ${getCategoryName(product.categoria)}
+                    
+                    💶 Preço: €${product.preco.toFixed(2)}
+                    ${product.precoOriginal > product.preco ? `💸 Preço original: €${product.precoOriginal.toFixed(2)} (${Math.round((1 - product.preco/product.precoOriginal)*100)}% off)` : ''}
+                    
+                    📏 Tamanhos disponíveis: ${product.tamanhos.join(', ')}
+                    🎨 Cores disponíveis: ${product.cores.join(', ')}
+                    
+                    📝 ${product.descricao}
+                    
+                    Adicione ao carrinho para comprar!
+                `;
+                
+                alert(detalhes);
+            }
+        }
+
+        // Inicializar carrinho
+        function initCart() {
+            const cartIcon = document.getElementById('cartIcon');
+            const cartModal = document.getElementById('cartModal');
+            const continueShoppingBtn = document.getElementById('continueShopping');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            // Abrir carrinho
+            cartIcon.addEventListener('click', function(e) {
+                e.preventDefault();
+                openCart();
+            });
+            
+            // Fechar carrinho
+            continueShoppingBtn.addEventListener('click', function() {
+                closeCart();
+            });
+            
+            // Finalizar compra
+            checkoutBtn.addEventListener('click', function() {
+                if (state.cart.length > 0) {
+                    closeCart();
+                    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    alert('O carrinho está vazio. Adicione produtos antes de finalizar a compra.');
+                }
+            });
+            
+            // Fechar modal ao clicar fora
+            cartModal.addEventListener('click', function(e) {
+                if (e.target === cartModal) {
+                    closeCart();
+                }
+            });
+        }
+
+        // Adicionar produto ao carrinho
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                // Verificar se o produto já está no carrinho
+                const existingItem = state.cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    state.cart.push({
+                        id: product.id,
+                        nome: product.nome,
+                        preco: product.preco,
+                        imagem: product.imagem,
+                        quantity: 1
+                    });
+                }
+                
+                // Atualizar contador do carrinho
+                updateCartCount();
+                
+                // Mostrar mensagem de sucesso
+                alert(`✅ ${product.nome} adicionado ao carrinho!`);
+                
+                // Abrir carrinho automaticamente (opcional)
+                // openCart();
+            }
+        }
+
+        // Atualizar contador do carrinho
+        function updateCartCount() {
+            const totalItems = state.cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+        }
+
+        // Abrir carrinho
+        function openCart() {
+            const cartModal = document.getElementById('cartModal');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            // Limpar carrinho atual
+            cartItems.innerHTML = '';
+            
+            if (state.cart.length === 0) {
+                cartItems.innerHTML = '<div class="cart-empty">🛒 O seu carrinho está vazio</div>';
+                cartTotal.textContent = 'Total: €0.00';
+            } else {
+                // Adicionar itens ao carrinho
+                let total = 0;
+                
+                state.cart.forEach((item, index) => {
+                    const itemTotal = item.preco * item.quantity;
+                    total += itemTotal;
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <img src="${item.imagem}" alt="${item.nome}" class="cart-item-img">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.nome}</div>
+                            <div class="cart-item-price">€${item.preco.toFixed(2)}</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn" onclick="updateCartQuantity(${index}, -1)">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateCartQuantity(${index}, 1)">+</button>
+                                <button class="cart-item-remove" onclick="removeFromCart(${index})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            <div style="margin-top: 0.5rem; font-weight: 600;">Total: €${itemTotal.toFixed(2)}</div>
+                        </div>
+                    `;
+                    cartItems.appendChild(cartItem);
+                });
+                
+                cartTotal.textContent = `Total: €${total.toFixed(2)}`;
+            }
+            
+            // Abrir modal
+            cartModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fechar carrinho
+        function closeCart() {
+            const cartModal = document.getElementById('cartModal');
+            cartModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Atualizar quantidade no carrinho
+        function updateCartQuantity(index, change) {
+            if (state.cart[index]) {
+                const newQuantity = state.cart[index].quantity + change;
+                
+                if (newQuantity < 1) {
+                    removeFromCart(index);
+                } else {
+                    state.cart[index].quantity = newQuantity;
+                    updateCartCount();
+                    openCart(); // Reabrir para atualizar
+                }
+            }
+        }
+
+        // Remover item do carrinho
+        function removeFromCart(index) {
+            if (confirm('Tem certeza que deseja remover este item do carrinho?')) {
+                state.cart.splice(index, 1);
+                updateCartCount();
+                openCart(); // Reabrir para atualizar
+            }
+        }
+
+        // Inicializar formulário
+        function initForm() {
+            const orderForm = document.getElementById('orderForm');
+            const orderMessage = document.getElementById('orderMessage');
+            
+            // Submeter formulário
+            orderForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Verificar se o carrinho tem itens
+                if (state.cart.length === 0) {
+                    orderMessage.innerHTML = `
+                        <div style="color: #d32f2f; font-weight: 600;">
+                            <i class="fas fa-exclamation-circle"></i> O carrinho está vazio. Adicione produtos antes de encomendar.
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Mostrar modal CAPTCHA
+                showCaptchaModal();
+            });
+        }
+
+        // Inicializar CAPTCHA
+        function initCaptcha() {
+            const captchaModal = document.getElementById('captchaModal');
+            const captchaCode = document.getElementById('captchaCode');
+            const refreshCaptchaBtn = document.getElementById('refreshCaptcha');
+            const verifyCaptchaBtn = document.getElementById('verifyCaptcha');
+            const captchaInput = document.getElementById('captchaInput');
+            const captchaMessage = document.getElementById('captchaMessage');
+            
+            // Gerar código CAPTCHA
+            function generateCaptcha() {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+                let captcha = '';
+                for (let i = 0; i < 6; i++) {
+                    captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return captcha;
+            }
+            
+            // Exibir CAPTCHA
+            function displayCaptcha() {
+                state.captchaCode = generateCaptcha();
+                captchaCode.textContent = state.captchaCode;
+                captchaInput.value = '';
+                captchaMessage.textContent = '';
+                state.captchaVerified = false;
+            }
+            
+            // Mostrar modal CAPTCHA
+            window.showCaptchaModal = function() {
+                displayCaptcha();
+                captchaModal.classList.add('active');
+            };
+            
+            // Fechar modal CAPTCHA
+            function closeCaptchaModal() {
+                captchaModal.classList.remove('active');
+            }
+            
+            // Atualizar CAPTCHA
+            refreshCaptchaBtn.addEventListener('click', function() {
+                displayCaptcha();
+            });
+            
+            // Verificar CAPTCHA
+            verifyCaptchaBtn.addEventListener('click', function() {
+                const userInput = captchaInput.value.trim();
+                
+                if (userInput.toUpperCase() === state.captchaCode.toUpperCase()) {
+                    captchaMessage.textContent = '✅ CAPTCHA verificado com sucesso!';
+                    captchaMessage.style.color = 'green';
+                    state.captchaVerified = true;
+                    
+                    // Processar encomenda
+                    setTimeout(function() {
+                        closeCaptchaModal();
+                        processOrder();
+                    }, 1000);
+                } else {
+                    captchaMessage.textContent = '❌ Código incorreto. Tente novamente.';
+                    captchaMessage.style.color = 'red';
+                    displayCaptcha();
+                }
+            });
+            
+            // Fechar modal ao clicar fora
+            captchaModal.addEventListener('click', function(e) {
+                if (e.target === captchaModal) {
+                    closeCaptchaModal();
+                }
+            });
+            
+            // Verificar CAPTCHA ao pressionar Enter
+            captchaInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    verifyCaptchaBtn.click();
+                }
+            });
+        }
+
+        // Processar encomenda após CAPTCHA
+        function processOrder() {
+            const orderMessage = document.getElementById('orderMessage');
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const address = document.getElementById('address').value;
+            
+            // Calcular total
+            const total = state.cart.reduce((sum, item) => sum + (item.preco * item.quantity), 0);
+            
+            // Salvar informações da encomenda
+            state.currentOrder = {
+                name: name,
+                email: email,
+                address: address,
+                items: [...state.cart],
+                total: total,
+                timestamp: new Date().toISOString(),
+                orderNumber: 'MODA-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000)
+            };
+            
+            // Mostrar mensagem de sucesso
+            orderMessage.innerHTML = `
+                <div style="color: green; font-weight: 600;">
+                    <i class="fas fa-check-circle"></i> Encomenda realizada com sucesso!
+                </div>
+                <div style="margin-top: 1rem; background-color: #f0f8ff; padding: 1.5rem; border-radius: var(--border-radius);">
+                    <p style="font-size: 1.1rem; margin-bottom: 1rem;"><strong>📋 Resumo da Encomenda</strong></p>
+                    <p><strong>Número de encomenda:</strong> ${state.currentOrder.orderNumber}</p>
+                    <p><strong>Cliente:</strong> ${name}</p>
+                    <p><strong>Total:</strong> €${total.toFixed(2)}</p>
+                    <p><strong>Itens:</strong> ${state.cart.reduce((sum, item) => sum + item.quantity, 0)} produtos</p>
+                    <p style="margin-top: 1rem; font-style: italic; padding-top: 1rem; border-top: 1px solid #ddd;">
+                        Receberá um e-mail de confirmação em breve. Obrigado pela sua compra!
+                    </p>
+                </div>
+            `;
+            
+            // Limpar carrinho
+            state.cart = [];
+            updateCartCount();
+            
+            // Limpar formulário
+            document.getElementById('orderForm').reset();
+            
+            // Simular entrega da encomenda (após alguns segundos)
+            setTimeout(function() {
+                // Mostrar modal do quiz de satisfação
+                showQuizModal();
+            }, 4000);
+        }
+
+        // Inicializar quiz
+        function initQuiz() {
+            const quizModal = document.getElementById('quizModal');
+            const closeQuizBtn = document.getElementById('closeQuiz');
+            
+            let currentQuestion = 1;
+            const totalQuestions = 4;
+            
+            // Mostrar modal do quiz
+            window.showQuizModal = function() {
+                resetQuiz();
+                quizModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            };
+            
+            // Fechar modal do quiz
+            function closeQuizModal() {
+                quizModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                // Mostrar mensagem de agradecimento
+                alert('Muito obrigado pelo seu feedback! Continuaremos a trabalhar para melhorar os nossos serviços.');
+            }
+            
+            // Resetar quiz
+            function resetQuiz() {
+                currentQuestion = 1;
+                state.quizAnswers = {};
+                
+                // Resetar seleções
+                document.querySelectorAll('.rating-option.selected, .quiz-option.selected').forEach(el => {
+                    el.classList.remove('selected');
+                });
+                
+                // Resetar progresso
+                for (let i = 1; i <= 5; i++) {
+                    const step = document.getElementById(`step${i}`);
+                    step.classList.remove('active', 'completed');
+                }
+                document.getElementById('step1').classList.add('active');
+                
+                // Mostrar primeira pergunta
+                document.querySelectorAll('.quiz-question').forEach(q => {
+                    q.classList.remove('active');
+                });
+                document.getElementById('question1').classList.add('active');
+                
+                // Esconder resultado
+                document.getElementById('quizResult').classList.remove('active');
+            }
+            
+            // Atualizar progresso
+            function updateProgress() {
+                for (let i = 1; i <= 5; i++) {
+                    const step = document.getElementById(`step${i}`);
+                    if (i < currentQuestion) {
+                        step.classList.add('completed');
+                        step.classList.remove('active');
+                    } else if (i === currentQuestion) {
+                        step.classList.add('active');
+                        step.classList.remove('completed');
+                    } else {
+                        step.classList.remove('active', 'completed');
+                    }
+                }
+            }
+            
+            // Selecionar opções de rating
+            document.querySelectorAll('.rating-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remover seleção de outras opções
+                    this.parentNode.querySelectorAll('.rating-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Selecionar esta opção
+                    this.classList.add('selected');
+                    
+                    // Guardar resposta
+                    state.quizAnswers[`question${currentQuestion}`] = this.getAttribute('data-value');
+                });
+            });
+            
+            // Selecionar opções de quiz
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remover seleção de outras opções da mesma pergunta
+                    const questionId = this.closest('.quiz-question').id;
+                    document.querySelectorAll(`#${questionId} .quiz-option`).forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Selecionar esta opção
+                    this.classList.add('selected');
+                    
+                    // Guardar resposta
+                    state.quizAnswers[questionId] = this.getAttribute('data-value');
+                });
+            });
+            
+            // Navegação do quiz
+            document.getElementById('nextQuestion1').addEventListener('click', function() {
+                if (state.quizAnswers.question1) {
+                    currentQuestion = 2;
+                    updateProgress();
+                    document.getElementById('question1').classList.remove('active');
+                    document.getElementById('question2').classList.add('active');
+                } else {
+                    alert('Por favor, selecione uma opção antes de continuar.');
+                }
+            });
+            
+            document.getElementById('prevQuestion2').addEventListener('click', function() {
+                currentQuestion = 1;
+                updateProgress();
+                document.getElementById('question2').classList.remove('active');
+                document.getElementById('question1').classList.add('active');
+            });
+            
+            document.getElementById('nextQuestion2').addEventListener('click', function() {
+                if (state.quizAnswers.question2) {
+                    currentQuestion = 3;
+                    updateProgress();
+                    document.getElementById('question2').classList.remove('active');
+                    document.getElementById('question3').classList.add('active');
+                } else {
+                    alert('Por favor, selecione uma opção antes de continuar.');
+                }
+            });
+            
+            document.getElementById('prevQuestion3').addEventListener('click', function() {
+                currentQuestion = 2;
+                updateProgress();
+                document.getElementById('question3').classList.remove('active');
+                document.getElementById('question2').classList.add('active');
+            });
+            
+            document.getElementById('nextQuestion3').addEventListener('click', function() {
+                if (state.quizAnswers.question3) {
+                    currentQuestion = 4;
+                    updateProgress();
+                    document.getElementById('question3').classList.remove('active');
+                    document.getElementById('question4').classList.add('active');
+                } else {
+                    alert('Por favor, selecione uma opção antes de continuar.');
+                }
+            });
+            
+            document.getElementById('prevQuestion4').addEventListener('click', function() {
+                currentQuestion = 3;
+                updateProgress();
+                document.getElementById('question4').classList.remove('active');
+                document.getElementById('question3').classList.add('active');
+            });
+            
+            // Submeter quiz
+            document.getElementById('submitQuiz').addEventListener('click', function() {
+                if (state.quizAnswers.question4) {
+                    // Calcular pontuação
+                    let score = 0;
+                    const answers = Object.values(state.quizAnswers);
+                    
+                    // Converter respostas para pontuação
+                    answers.forEach(answer => {
+                        if (answer === '5' || answer === 'excelente' || answer === 'rapida' || answer === 'sim') {
+                            score += 5;
+                        } else if (answer === '4' || answer === 'bom' || answer === 'normal' || answer === 'provavelmente') {
+                            score += 4;
+                        } else if (answer === '3' || answer === 'regular' || answer === 'lenta' || answer === 'talvez') {
+                            score += 3;
+                        } else if (answer === '2') {
+                            score += 2;
+                        } else if (answer === '1' || answer === 'ruim' || answer === 'muito_lenta' || answer === 'nao') {
+                            score += 1;
+                        }
+                    });
+                    
+                    // Calcular percentagem
+                    const percentage = Math.round((score / 20) * 100);
+                    
+                    // Determinar feedback
+                    let feedback = '';
+                    if (percentage >= 80) {
+                        feedback = 'Excelente! Ficamos muito felizes por ter tido uma experiência positiva connosco.';
+                    } else if (percentage >= 60) {
+                        feedback = 'Bom! Agradecemos o seu feedback e trabalharemos para melhorar ainda mais.';
+                    } else if (percentage >= 40) {
+                        feedback = 'Obrigado pelo seu feedback honesto. Levaremos em consideração os seus comentários.';
+                    } else {
+                        feedback = 'Lamentamos que a experiência não tenha sido a esperada. Trabalharemos para melhorar.';
+                    }
+                    
+                    // Atualizar passo 5
+                    document.getElementById('step5').classList.add('completed');
+                    
+                    // Mostrar resultado
+                    document.getElementById('question4').classList.remove('active');
+                    document.getElementById('quizResult').classList.add('active');
+                    
+                    // Atualizar mensagem
+                    document.getElementById('resultMessage').textContent = feedback;
+                    
+                    // Criar resumo das respostas
+                    const answersSummary = document.getElementById('answersSummary');
+                    const summaryHTML = `
+                        <p><strong>Experiência geral:</strong> ${getAnswerText('question1', state.quizAnswers.question1)}</p>
+                        <p><strong>Qualidade dos produtos:</strong> ${getAnswerText('question2', state.quizAnswers.question2)}</p>
+                        <p><strong>Serviço de entrega:</strong> ${getAnswerText('question3', state.quizAnswers.question3)}</p>
+                        <p><strong>Recomendação:</strong> ${getAnswerText('question4', state.quizAnswers.question4)}</p>
+                        <p style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #ddd;">
+                            <strong>Pontuação:</strong> ${percentage}% de satisfação
+                        </p>
+                    `;
+                    answersSummary.innerHTML = summaryHTML;
+                } else {
+                    alert('Por favor, selecione uma opção antes de submeter.');
+                }
+            });
+            
+            // Função para obter texto da resposta
+            function getAnswerText(questionId, answerValue) {
+                switch(questionId) {
+                    case 'question1':
+                        switch(answerValue) {
+                            case '1': return 'Insatisfeito';
+                            case '2': return 'Regular';
+                            case '3': return 'Satisfeito';
+                            case '4': return 'Muito Satisfeito';
+                            case '5': return 'Excelente';
+                            default: return 'Não respondido';
+                        }
+                    case 'question2':
+                        switch(answerValue) {
+                            case 'excelente': return 'Excelente - Acima das expectativas';
+                            case 'bom': return 'Bom - Dentro das expectativas';
+                            case 'regular': return 'Regular - Poderia ser melhor';
+                            case 'ruim': return 'Ruim - Abaixo das expectativas';
+                            default: return 'Não respondido';
+                        }
+                    case 'question3':
+                        switch(answerValue) {
+                            case 'rapida': return 'Muito rápido';
+                            case 'normal': return 'Dentro do prazo';
+                            case 'lenta': return 'Um pouco lento';
+                            case 'muito_lenta': return 'Muito lento';
+                            default: return 'Não respondido';
+                        }
+                    case 'question4':
+                        switch(answerValue) {
+                            case 'sim': return 'Sim, definitivamente';
+                            case 'provavelmente': return 'Provavelmente';
+                            case 'talvez': return 'Talvez';
+                            case 'nao': return 'Não';
+                            default: return 'Não respondido';
+                        }
+                    default:
+                        return 'Não respondido';
+                }
+            }
+            
+            // Fechar quiz
+            closeQuizBtn.addEventListener('click', closeQuizModal);
+        }
+    </script>
+</body>
+</html>
